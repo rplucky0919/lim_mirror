@@ -750,6 +750,10 @@
   "tooltip.lim_mirror.detained_anthem.3": "§7  造成伤害 §c+2",
   "tooltip.lim_mirror.detained_anthem.4": "§7  造成全部伤害再提高 §c10%",
 
+  "item.lim_mirror.entangled_bundle": "纠缠捆束",
+  "tooltip.lim_mirror.entangled_bundle.1": "§7持有带 §c桑丘之血 §7附魔的武器时：",
+  "tooltip.lim_mirror.entangled_bundle.2": "§7对敌方单位造成的伤害提高 §c20%",
+
   "creativeTab.lim_mirror.bleed_tab": "流血饰品",
 
   "creativeTab.lim_mirror.poise_tab": "呼吸法饰品",

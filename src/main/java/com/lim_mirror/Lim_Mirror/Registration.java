@@ -600,6 +600,10 @@ public class Registration {
     public static final RegistryObject<Item> DETAINED_ANTHEM = ITEMS.register("detained_anthem",
             () -> new DetainedAnthem(new Item.Properties().stacksTo(1)));
 
+    // ==================== 纠缠捆束 ====================
+    public static final RegistryObject<Item> ENTANGLED_BUNDLE = ITEMS.register("entangled_bundle",
+            () -> new EntangledBundle(new Item.Properties().stacksTo(1)));
+
 
     public static void init(IEventBus modEventBus) {
         EFFECTS.register(modEventBus);

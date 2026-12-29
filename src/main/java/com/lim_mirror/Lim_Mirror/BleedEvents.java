@@ -524,4 +524,28 @@ public class BleedEvents {
                 false
         ));
     }
+
+    // ==================== 纠缠捆束 ====================
+
+    private static final float ENTANGLED_BUNDLE_DAMAGE_MULTIPLIER = 1.20f;
+
+    /**
+     * 主手持带有桑丘之血附魔的武器时，对敌方单位造成的伤害提高 20%。
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingHurtEntangledBundle(LivingHurtEvent event) {
+        if (!(event.getSource().getEntity() instanceof Player player)) return;
+        LivingEntity target = event.getEntity();
+        if (target == null || target == player) return;
+        if (target instanceof Player) return; // 只对敌方单位生效
+
+        if (!player.getPersistentData().getBoolean("hasEntangledBundle")) return;
+
+        ItemStack weapon = player.getMainHandItem();
+        if (weapon.isEmpty()) return;
+        int enchantLevel = EnchantmentHelper.getItemEnchantmentLevel(Registration.SANCHO_BLOOD.get(), weapon);
+        if (enchantLevel <= 0) return;
+
+        event.setAmount(event.getAmount() * ENTANGLED_BUNDLE_DAMAGE_MULTIPLIER);
+    }
 }
