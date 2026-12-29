@@ -40,8 +40,8 @@ public class RevengeLedgerAppendix extends Item implements ICurioItem {
         tooltip.add(Component.translatableWithFallback("tooltip.lim_mirror.revenge_ledger_appendix.1", "§7空手或携带打击武器时："));
         tooltip.add(Component.translatableWithFallback("tooltip.lim_mirror.revenge_ledger_appendix.2", "§7造成伤害 §c+36"));
         tooltip.add(Component.translatableWithFallback("tooltip.lim_mirror.revenge_ledger_appendix.3", "§7最终打击伤害 §c+90%"));
-        tooltip.add(Component.translatableWithFallback("tooltip.lim_mirror.revenge_ledger_appendix.4", "§7恢复造成打击伤害 §a10% §7的体力"));
+        tooltip.add(Component.translatableWithFallback("tooltip.lim_mirror.revenge_ledger_appendix.4", "§7恢复造成打击伤害 §a10% §7的体力（溢出体力转为黄心）"));
         tooltip.add(Component.translatableWithFallback("tooltip.lim_mirror.revenge_ledger_appendix.5", "§7每 30 秒获得 §e+90 §7黄心"));
-        tooltip.add(Component.translatableWithFallback("tooltip.lim_mirror.revenge_ledger_appendix.6", "§7被攻击后 30 秒：恢复量变为 §a20%§7，溢出体力转为黄心"));
+        tooltip.add(Component.translatableWithFallback("tooltip.lim_mirror.revenge_ledger_appendix.6", "§7被攻击后 30 秒：恢复量变为 §a20%"));
     }
 }

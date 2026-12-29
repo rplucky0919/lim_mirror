@@ -619,16 +619,13 @@ public class StrikeEvents {
         float healRate = enraged ? 0.20f : 0.10f;
         float healAmount = event.getAmount() * healRate;
 
-        if (enraged) {
-            float missing = player.getMaxHealth() - player.getHealth();
-            if (healAmount <= missing) {
-                player.heal(healAmount);
-            } else {
-                player.heal(missing);
-                player.setAbsorptionAmount(player.getAbsorptionAmount() + (healAmount - missing));
-            }
-        } else {
+        // 溢出体力转为黄心为常驻效果：先补满当前体力，超出上限的部分一律转为伤害吸收（黄心）
+        float missing = player.getMaxHealth() - player.getHealth();
+        if (healAmount <= missing) {
             player.heal(healAmount);
+        } else {
+            player.heal(missing);
+            player.setAbsorptionAmount(player.getAbsorptionAmount() + (healAmount - missing));
         }
     }
 
