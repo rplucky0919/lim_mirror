@@ -729,6 +729,11 @@
   "tooltip.lim_mirror.blood_mist.4": "§7  Damage dealt §c+30%§7, final damage §c+130%",
   "tooltip.lim_mirror.blood_mist.5": "§7On kill: spread that bleed's duration and level to all enemies within 10 blocks of the dead unit",
   "tooltip.lim_mirror.blood_mist.6": "§7Passive: damage dealt §c+10%§7, final damage §c+30%",
+  "item.lim_mirror.detained_anthem": "Detained Anthem",
+  "tooltip.lim_mirror.detained_anthem.1": "§7When attacking a bleeding enemy (Bleed level > 5):",
+  "tooltip.lim_mirror.detained_anthem.2": "§7  Your Speed level §b+2",
+  "tooltip.lim_mirror.detained_anthem.3": "§7  Damage §c+2",
+  "tooltip.lim_mirror.detained_anthem.4": "§7  All damage dealt another §c+10%",
   "creativeTab.lim_mirror.bleed_tab": "Bleed Curios",
 
   "creativeTab.lim_mirror.poise_tab": "Poise Curios",

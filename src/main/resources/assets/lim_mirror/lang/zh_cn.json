@@ -744,6 +744,12 @@
   "tooltip.lim_mirror.blood_mist.5": "§7击杀敌方后：将流血时间与等级传播给死亡单位 10 格内所有敌方",
   "tooltip.lim_mirror.blood_mist.6": "§7常驻：造成伤害 §c+10%§7，最终伤害 §c+30%",
 
+  "item.lim_mirror.detained_anthem": "被扣留的颂歌",
+  "tooltip.lim_mirror.detained_anthem.1": "§7攻击带有流血的敌方（流血等级大于 5 级）时：",
+  "tooltip.lim_mirror.detained_anthem.2": "§7  自身迅捷等级 §b+2",
+  "tooltip.lim_mirror.detained_anthem.3": "§7  造成伤害 §c+2",
+  "tooltip.lim_mirror.detained_anthem.4": "§7  造成全部伤害再提高 §c10%",
+
   "creativeTab.lim_mirror.bleed_tab": "流血饰品",
 
   "creativeTab.lim_mirror.poise_tab": "呼吸法饰品",

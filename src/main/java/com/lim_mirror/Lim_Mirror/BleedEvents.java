@@ -480,4 +480,48 @@ public class BleedEvents {
             applyBleed(nearby, bleedDuration, bleedLevel, false);
         }
     }
+
+    // ==================== 被扣留的颂歌 ====================
+
+    private static final int DETAINED_ANTHEM_BLEED_THRESHOLD = 5;      // 流血等级 > 5（即 ≥ 6 级）才触发
+    private static final float DETAINED_ANTHEM_ADD_DAMAGE = 2.0f;      // 造成伤害 +2
+    private static final float DETAINED_ANTHEM_DAMAGE_MULTIPLIER = 1.10f; // 全部伤害再 +10%
+    private static final int DETAINED_ANTHEM_SPEED_DURATION = 20 * 10; // 迅捷持续 10 秒
+
+    /**
+     * 攻击带有流血、且流血等级大于 5 的敌方时：
+     * 自身迅捷等级 +2（叠加，刷新持续时间），该次伤害 +2 并再提高 10%。
+     * 用 LOWEST 优先级，确保读取的是本次命中流血结算之后的等级。
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingHurtDetainedAnthem(LivingHurtEvent event) {
+        if (!(event.getSource().getEntity() instanceof Player player)) return;
+        LivingEntity target = event.getEntity();
+        if (target == null || target == player) return;
+
+        if (!player.getPersistentData().getBoolean("hasDetainedAnthem")) return;
+
+        MobEffectInstance bleed = target.getEffect(Registration.BLEED.get());
+        if (bleed == null) return;
+        int bleedLevel = bleed.getAmplifier() + 1;
+        if (bleedLevel <= DETAINED_ANTHEM_BLEED_THRESHOLD) return;
+
+        // 造成伤害 +2，再全部伤害提高 10%
+        event.setAmount(event.getAmount() + DETAINED_ANTHEM_ADD_DAMAGE);
+        event.setAmount(event.getAmount() * DETAINED_ANTHEM_DAMAGE_MULTIPLIER);
+
+        // 自身迅捷等级 +2（已有迅捷则在其基础上 +2，无迅捷则从迅捷 II 开始），刷新 10 秒
+        MobEffectInstance existingSpeed = player.getEffect(MobEffects.MOVEMENT_SPEED);
+        int newAmplifier = (existingSpeed == null) ? 1 : existingSpeed.getAmplifier() + 2;
+        newAmplifier = Math.min(newAmplifier, 98);
+
+        player.removeEffect(MobEffects.MOVEMENT_SPEED);
+        player.addEffect(new MobEffectInstance(
+                MobEffects.MOVEMENT_SPEED,
+                DETAINED_ANTHEM_SPEED_DURATION,
+                newAmplifier,
+                false,
+                false
+        ));
+    }
 }

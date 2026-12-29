@@ -596,6 +596,10 @@ public class Registration {
     public static final RegistryObject<Item> BLOOD_MIST = ITEMS.register("blood_mist",
             () -> new BloodMist(new Item.Properties().stacksTo(1)));
 
+    // ==================== 被扣留的颂歌 ====================
+    public static final RegistryObject<Item> DETAINED_ANTHEM = ITEMS.register("detained_anthem",
+            () -> new DetainedAnthem(new Item.Properties().stacksTo(1)));
+
 
     public static void init(IEventBus modEventBus) {
         EFFECTS.register(modEventBus);
