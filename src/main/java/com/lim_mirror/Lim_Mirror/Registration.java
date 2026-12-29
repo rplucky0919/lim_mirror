@@ -604,6 +604,10 @@ public class Registration {
     public static final RegistryObject<Item> ENTANGLED_BUNDLE = ITEMS.register("entangled_bundle",
             () -> new EntangledBundle(new Item.Properties().stacksTo(1)));
 
+    // ==================== 敬畏 ====================
+    public static final RegistryObject<Item> AWE = ITEMS.register("awe",
+            () -> new Awe(new Item.Properties().stacksTo(1)));
+
 
     public static void init(IEventBus modEventBus) {
         EFFECTS.register(modEventBus);

@@ -247,6 +247,7 @@ public class lim_mirror {
                 output.accept(Registration.BLOOD_MIST.get());
                 output.accept(Registration.DETAINED_ANTHEM.get());
                 output.accept(Registration.ENTANGLED_BUNDLE.get());
+                output.accept(Registration.AWE.get());
             }).build());
 
     public lim_mirror(FMLJavaModLoadingContext context) {

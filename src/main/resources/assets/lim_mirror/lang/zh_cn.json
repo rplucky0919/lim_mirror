@@ -754,6 +754,11 @@
   "tooltip.lim_mirror.entangled_bundle.1": "§7持有带 §c桑丘之血 §7附魔的武器时：",
   "tooltip.lim_mirror.entangled_bundle.2": "§7对敌方单位造成的伤害提高 §c20%",
 
+  "item.lim_mirror.awe": "敬畏",
+  "tooltip.lim_mirror.awe.1": "§7主手持有位于快捷栏 §e第 1、2、3 格§7 的带 §c桑丘之血 §7附魔的武器时：",
+  "tooltip.lim_mirror.awe.2": "§7攻击的目标流血等级不低于 §c9 级 §7时：",
+  "tooltip.lim_mirror.awe.3": "§7  造成伤害提高 §c20%",
+
   "creativeTab.lim_mirror.bleed_tab": "流血饰品",
 
   "creativeTab.lim_mirror.poise_tab": "呼吸法饰品",

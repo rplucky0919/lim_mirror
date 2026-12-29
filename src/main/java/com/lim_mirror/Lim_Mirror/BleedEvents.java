@@ -548,4 +548,45 @@ public class BleedEvents {
 
         event.setAmount(event.getAmount() * ENTANGLED_BUNDLE_DAMAGE_MULTIPLIER);
     }
+
+    // ==================== 敬畏 ====================
+
+    private static final int AWE_BLEED_THRESHOLD = 9;      // 流血层数不低于 9 级
+    private static final float AWE_DAMAGE_MULTIPLIER = 1.20f;
+
+    /**
+     * 主手持带桑丘之血附魔的武器，攻击目标的流血等级 ≥ 9 时，造成伤害提高 20%。
+     * LOWEST 优先级：读取本次命中流血结算后的层数。
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingHurtAwe(LivingHurtEvent event) {
+        if (!(event.getSource().getEntity() instanceof Player player)) return;
+        LivingEntity target = event.getEntity();
+        if (target == null || target == player) return;
+
+        if (!player.getPersistentData().getBoolean("hasAwe")) return;
+
+        ItemStack weapon = player.getMainHandItem();
+        if (weapon.isEmpty()) return;
+        int enchantLevel = EnchantmentHelper.getItemEnchantmentLevel(Registration.SANCHO_BLOOD.get(), weapon);
+        if (enchantLevel <= 0) return;
+
+        // 主手这把附魔武器必须位于快捷栏第 1、2、3 格（索引 0、1、2）
+        boolean fromFirstThreeSlots = false;
+        for (int i = 0; i <= 2; i++) {
+            ItemStack slotItem = player.getInventory().getItem(i);
+            if (slotItem == weapon) {
+                fromFirstThreeSlots = true;
+                break;
+            }
+        }
+        if (!fromFirstThreeSlots) return;
+
+        MobEffectInstance bleed = target.getEffect(Registration.BLEED.get());
+        if (bleed == null) return;
+        int bleedLevel = bleed.getAmplifier() + 1;
+        if (bleedLevel < AWE_BLEED_THRESHOLD) return;
+
+        event.setAmount(event.getAmount() * AWE_DAMAGE_MULTIPLIER);
+    }
 }

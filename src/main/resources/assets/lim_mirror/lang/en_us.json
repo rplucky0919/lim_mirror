@@ -737,6 +737,10 @@
   "item.lim_mirror.entangled_bundle": "Entangled Bundle",
   "tooltip.lim_mirror.entangled_bundle.1": "§7While holding a weapon with §cSancho Blood§7:",
   "tooltip.lim_mirror.entangled_bundle.2": "§7Damage dealt to enemy units §c+20%",
+  "item.lim_mirror.awe": "Awe",
+  "tooltip.lim_mirror.awe.1": "§7While holding (from hotbar slots §e1, 2 or 3§7) a weapon with §cSancho Blood§7:",
+  "tooltip.lim_mirror.awe.2": "§7When the target's Bleed level is at least §c9§7:",
+  "tooltip.lim_mirror.awe.3": "§7  Damage dealt §c+20%",
   "creativeTab.lim_mirror.bleed_tab": "Bleed Curios",
 
   "creativeTab.lim_mirror.poise_tab": "Poise Curios",
